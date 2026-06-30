@@ -71,11 +71,24 @@ foreach ($channels as $channel) {
     $allOk = $allOk && $ok;
 }
 
+$successChannels = array_keys(array_filter($results));
+$failedChannels = array_keys(array_filter($results, function ($ok) {
+    return !$ok;
+}));
+
 if (!$allOk) {
-    nw_json_response(false, '部分通知发送失败', 502, ['results' => $results]);
+    nw_json_response(false, '通知发送失败：' . implode('、', $failedChannels) . '；已发送：' . (empty($successChannels) ? '无' : implode('、', $successChannels)), 502, [
+        'results' => $results,
+        'success_channels' => $successChannels,
+        'failed_channels' => $failedChannels
+    ]);
 }
 
-nw_json_response(true, '通知已发送', 200, ['results' => $results]);
+nw_json_response(true, '通知已发送：' . implode('、', $successChannels), 200, [
+    'results' => $results,
+    'success_channels' => $successChannels,
+    'failed_channels' => $failedChannels
+]);
 
 function nw_verify_webhook_token($expectedToken, $payload) {
     $providedToken = '';

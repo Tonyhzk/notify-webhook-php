@@ -187,11 +187,13 @@ curl -sS -X POST "http://127.0.0.1:8080/webhook.php" \
 ```json
 {
   "success": true,
-  "message": "通知已发送",
+  "message": "通知已发送：feishu、email",
   "results": {
     "feishu": true,
     "email": true
-  }
+  },
+  "success_channels": ["feishu", "email"],
+  "failed_channels": []
 }
 ```
 
@@ -209,11 +211,13 @@ Token 错误：
 ```json
 {
   "success": false,
-  "message": "部分通知发送失败",
+  "message": "通知发送失败：email；已发送：feishu",
   "results": {
     "feishu": true,
     "email": false
-  }
+  },
+  "success_channels": ["feishu"],
+  "failed_channels": ["email"]
 }
 ```
 
