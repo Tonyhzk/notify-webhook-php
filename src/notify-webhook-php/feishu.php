@@ -251,7 +251,6 @@ function nw_feishu_post_json($url, $payload, $token = null) {
 
     $response = curl_exec($ch);
     $error = curl_error($ch);
-    curl_close($ch);
 
     if ($error) {
         return ['code' => -1, 'msg' => $error];
@@ -273,7 +272,6 @@ function nw_feishu_get_json($url, $token) {
 
     $response = curl_exec($ch);
     $error = curl_error($ch);
-    curl_close($ch);
 
     if ($error) {
         return ['code' => -1, 'msg' => $error];
