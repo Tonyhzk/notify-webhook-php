@@ -1,0 +1,32 @@
+{
+  "webhook": {
+    "token": "change-this-webhook-token",
+    "allow_cors": true
+  },
+  "default_channels": [
+    "feishu",
+    "email"
+  ],
+  "feishu_app": {
+    "app_id": "cli_xxxxxxxxxxxxxxxx",
+    "app_secret": "your-feishu-app-secret",
+    "recipients": [
+      "name:侯镇坤",
+      "email:user@example.com",
+      "open_id:ou_xxxxxxxxxxxxxxxx",
+      "chat_id:oc_xxxxxxxxxxxxxxxx"
+    ],
+    "cache_file": "cache/feishu_users.csv"
+  },
+  "email": {
+    "smtp_host": "smtp.example.com",
+    "smtp_port": 465,
+    "smtp_user": "your-smtp-user@example.com",
+    "smtp_password": "your-smtp-password",
+    "from_name": "Notify Webhook",
+    "recipients": [
+      "user@example.com"
+    ],
+    "max_retries": 2
+  }
+}
